@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger application architecture</title>
+  <desc id="desc">Architecture map of the existing ShopLedger app, its UI, Express server, all route and library modules, configuration and JSON storage, plus the order placement request and response flow.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#52637a"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <style>
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#17243a}
+      .title{font-size:34px;font-weight:750;letter-spacing:-.5px}.subtitle{font-size:15px;fill:#5d6b80}
+      .section{font-size:17px;font-weight:700;fill:#34445c}.file{font-size:16px;font-weight:700}.detail{font-size:13px;fill:#5d6b80}.small{font-size:12px;fill:#52637a}.label{font-size:13px;font-weight:650;fill:#40536c}
+      .panel{fill:#fff;stroke:#cbd5e1;stroke-width:1.5}.ui{fill:#eef5ff;stroke:#91b8f5}.route{fill:#f2f7ff;stroke:#a6c3ee}.module{fill:#f4f7fa;stroke:#c5d0dd}.config{fill:#fff7e9;stroke:#edc77c}.db{fill:#eef9f2;stroke:#91cba4}
+      .flowbox{fill:#fff;stroke:#aebdce;stroke-width:1.4}.flowmain{fill:#eff6ff;stroke:#7ba8ed;stroke-width:1.7}.flowwrite{fill:#eef9f2;stroke:#81c394;stroke-width:1.7}
+      .line{fill:none;stroke:#52637a;stroke-width:2;marker-end:url(#arrow)}.blueLine{fill:none;stroke:#2563eb;stroke-width:2.6;marker-end:url(#arrowBlue)}.dash{stroke-dasharray:6 6}
+      .number{fill:#2563eb}.numberText{font-size:13px;font-weight:800;fill:#fff;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1800" height="1320" fill="#f5f7fb"/>
+  <text x="56" y="58" class="title">ShopLedger · Application Architecture</text>
+  <text x="56" y="87" class="subtitle">Existing implementation · static browser UI · Express API · JSON file persistence</text>
+
+  <!-- System overview -->
+  <rect x="48" y="112" width="1704" height="400" rx="16" class="panel"/>
+  <text x="72" y="146" class="section">APPLICATION COMPONENTS</text>
+
+  <rect x="76" y="174" width="270" height="286" rx="12" class="ui"/>
+  <text x="96" y="205" class="file">User Interface</text>
+  <text x="96" y="232" class="detail">public/index.html</text>
+  <text x="96" y="253" class="detail">public/js/app.js</text>
+  <text x="96" y="274" class="detail">public/css/style.css</text>
+  <path d="M96 291H326" stroke="#c4d8f6"/>
+  <text x="96" y="316" class="detail">POS · Orders · Khata</text>
+  <text x="96" y="337" class="detail">Inventory &amp; GST Audit</text>
+  <text x="96" y="378" class="small">XHR JSON requests to /api/*</text>
+  <text x="96" y="400" class="small">Invoice link opens printable HTML</text>
+
+  <rect x="390" y="174" width="226" height="286" rx="12" class="panel"/>
+  <text x="410" y="205" class="file">Express App</text>
+  <text x="410" y="232" class="detail">server.js</text>
+  <text x="410" y="260" class="small">Static public/ files</text>
+  <text x="410" y="282" class="small">JSON request parsing</text>
+  <text x="410" y="304" class="small">Mounts all API routers</text>
+  <text x="410" y="326" class="small">Serves /orders/:id/invoice</text>
+
+  <rect x="660" y="174" width="330" height="286" rx="12" class="route"/>
+  <text x="680" y="205" class="file">Routes · routes/</text>
+  <text x="680" y="239" class="file">orders.js</text><text x="820" y="239" class="detail">order CRUD, cancel</text>
+  <text x="680" y="273" class="file">products.js</text><text x="820" y="273" class="detail">catalog, coupons</text>
+  <text x="680" y="307" class="file">customers.js</text><text x="820" y="307" class="detail">khata, settlements</text>
+  <text x="680" y="341" class="file">reports.js</text><text x="820" y="341" class="detail">dashboard, GST, preview, export</text>
+  <text x="680" y="407" class="small">Mounted under /api</text>
+
+  <rect x="1034" y="174" width="430" height="286" rx="12" class="module"/>
+  <text x="1054" y="205" class="file">Business Modules · lib/</text>
+  <text x="1054" y="239" class="detail">store.js · read/write JSON + audit log</text>
+  <text x="1054" y="266" class="detail">orders.js · order records, listing, cancel</text>
+  <text x="1054" y="293" class="detail">inventory.js · stock checks and adjustments</text>
+  <text x="1054" y="320" class="detail">pricing.js · subtotal, discount, tax totals</text>
+  <text x="1054" y="347" class="detail">coupons.js · coupon validation and discounts</text>
+  <text x="1054" y="374" class="detail">tax.js · GST slabs and CGST/SGST split</text>
+  <text x="1054" y="401" class="detail">ledger.js · customer credit and settlements</text>
+  <text x="1054" y="428" class="small">dates.js · invoice.js · reports.js</text>
+
+  <rect x="1508" y="174" width="216" height="116" rx="12" class="config"/>
+  <text x="1528" y="205" class="file">config.js</text>
+  <text x="1528" y="232" class="small">Shop · tax · coupons</text>
+  <text x="1528" y="253" class="small">port · inventory defaults</text>
+  <rect x="1508" y="326" width="216" height="134" rx="12" class="db"/>
+  <text x="1528" y="357" class="file">data/db.json</text>
+  <text x="1528" y="384" class="small">Products · customers</text>
+  <text x="1528" y="405" class="small">Orders · settlements</text>
+  <text x="1528" y="426" class="small">Audit log · ID counters</text>
+
+  <path d="M346 315H386" class="blueLine"/><text x="352" y="299" class="small">HTTP</text>
+  <path d="M616 315H656" class="line"/>
+  <path d="M990 315H1030" class="line"/>
+  <path d="M1464 246H1504" class="line dash"/><text x="1463" y="231" class="small">reads settings</text>
+  <path d="M1464 390H1504" class="line"/><text x="1467" y="376" class="small">store I/O</text>
+
+  <!-- Complete order placement sequence -->
+  <rect x="48" y="538" width="1704" height="730" rx="16" class="panel"/>
+  <text x="72" y="575" class="section">ORDER PLACEMENT · POST /api/orders</text>
+  <text x="72" y="601" class="subtitle">Numbered arrows show the request path; the dashed blue arrow returns the created order to the UI.</text>
+
+  <!-- Flow row 1 -->
+  <circle cx="98" cy="674" r="15" class="number"/><text x="98" y="679" class="numberText">1</text>
+  <rect x="122" y="638" width="285" height="88" rx="11" class="flowmain"/>
+  <text x="144" y="671" class="file">UI · public/js/app.js</text><text x="144" y="698" class="detail">POST JSON: items, customer, mode, status, coupon</text>
+
+  <circle cx="462" cy="674" r="15" class="number"/><text x="462" y="679" class="numberText">2</text>
+  <rect x="486" y="638" width="285" height="88" rx="11" class="flowmain"/>
+  <text x="508" y="671" class="file">routes/orders.js</text><text x="508" y="698" class="detail">Resolve product IDs and quantities</text>
+
+  <circle cx="826" cy="674" r="15" class="number"/><text x="826" y="679" class="numberText">3</text>
+  <rect x="850" y="638" width="300" height="88" rx="11" class="flowbox"/>
+  <text x="872" y="671" class="file">store.read() → db.json</text><text x="872" y="698" class="detail">Load current products, orders, customers</text>
+
+  <circle cx="1204" cy="674" r="15" class="number"/><text x="1204" y="679" class="numberText">4</text>
+  <rect x="1228" y="638" width="465" height="88" rx="11" class="flowbox"/>
+  <text x="1250" y="671" class="file">inventory.js · find() + check()</text><text x="1250" y="698" class="detail">Reject unknown products or insufficient sellable stock</text>
+
+  <path d="M407 682H480" class="blueLine"/><path d="M771 682H844" class="line"/><path d="M1150 682H1222" class="line"/>
+
+  <!-- Flow row 2 proceeds right to left -->
+  <circle cx="1455" cy="808" r="15" class="number"/><text x="1455" y="813" class="numberText">5</text>
+  <rect x="1228" y="772" width="465" height="92" rx="11" class="flowbox"/>
+  <text x="1250" y="805" class="file">pricing.js + coupons.js + tax.js</text><text x="1250" y="832" class="detail">Subtotal · coupon validation · GST totals</text>
+
+  <circle cx="1087" cy="808" r="15" class="number"/><text x="1087" y="813" class="numberText">6</text>
+  <rect x="850" y="772" width="300" height="92" rx="11" class="flowbox"/>
+  <text x="872" y="805" class="file">ledger.js (khata only)</text><text x="872" y="832" class="detail">Find customer · check limit · record billed amount</text>
+
+  <circle cx="697" cy="808" r="15" class="number"/><text x="697" y="813" class="numberText">7</text>
+  <rect x="486" y="772" width="285" height="92" rx="11" class="flowbox"/>
+  <text x="508" y="805" class="file">inventory.js + orders.js</text><text x="508" y="832" class="detail">Deduct stock · assign ID/date · append order</text>
+
+  <circle cx="245" cy="808" r="15" class="number"/><text x="245" y="813" class="numberText">8</text>
+  <rect x="122" y="772" width="285" height="92" rx="11" class="flowwrite"/>
+  <text x="144" y="805" class="file">store.js → db.json</text><text x="144" y="832" class="detail">Append ORDER_CREATED audit · write full JSON</text>
+
+  <path d="M1460 726V750H1460V766" class="line"/>
+  <path d="M1228 818H1156" class="line"/>
+  <path d="M850 818H777" class="line"/>
+  <path d="M486 818H413" class="line"/>
+
+  <!-- Persistence and response -->
+  <rect x="486" y="925" width="665" height="92" rx="11" class="db"/>
+  <text x="510" y="960" class="file">data/db.json · persistent application data</text>
+  <text x="510" y="988" class="detail">store.read() supplies state; store.write() persists updated products, order, customer ledger, and audit log.</text>
+  <path d="M265 864V894H520V919" class="line"/><text x="324" y="887" class="small">write updated state</text>
+  <path d="M1000 726V903H900V919" class="line dash"/><text x="1012" y="895" class="small">read current state</text>
+
+  <rect x="1228" y="925" width="465" height="92" rx="11" class="flowmain"/>
+  <text x="1250" y="960" class="file">Response · HTTP 201 + order JSON</text>
+  <text x="1250" y="988" class="detail">On validation failure, route returns an error status and JSON error.</text>
+  <path d="M407 818V894H1250V919" class="blueLine dash"/><text x="774" y="887" class="small" fill="#2563eb">created order returned by route</text>
+  <path d="M1460 1017V1041" class="blueLine dash"/>
+  <rect x="1228" y="1042" width="465" height="66" rx="11" class="ui"/>
+  <text x="1250" y="1070" class="file">UI displays confirmation</text>
+  <text x="1250" y="1092" class="detail">Refreshes product, dashboard, and customer data</text>
+
+  <rect x="72" y="1130" width="1620" height="82" rx="12" fill="#f8fafc" stroke="#d8e0ea"/>
+  <text x="96" y="1163" class="section">OTHER EXISTING LIB MODULES</text>
+  <text x="96" y="1190" class="detail">dates.js · date helpers</text>
+  <text x="412" y="1190" class="detail">invoice.js · printable HTML invoice</text>
+  <text x="790" y="1190" class="detail">reports.js · dashboard and GST reconciliation</text>
+  <text x="1320" y="1190" class="detail">All lib files are listed in the system map above.</text>
+</svg>
